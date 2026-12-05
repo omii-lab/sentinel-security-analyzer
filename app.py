@@ -1,3 +1,4 @@
+
 from flask import Flask, render_template, request
 import requests
 import ssl
@@ -8,12 +9,18 @@ app = Flask(__name__)
 
 def check_ssl(website):
     try:
-        hostname = website.replace("https://", "").replace("http://", "").split("/")[0]
+        hostname = website.replace(
+            "https://", ""
+        ).replace("http://", "").split("/")[0]
 
         context = ssl.create_default_context()
 
-        with socket.create_connection((hostname, 443), timeout=5) as sock:
-            with context.wrap_socket(sock, server_hostname=hostname) as secure_sock:
+        with socket.create_connection(
+            (hostname, 443), timeout=5
+        ) as sock:
+            with context.wrap_socket(
+                sock, server_hostname=hostname
+            ) as secure_sock:
                 certificate = secure_sock.getpeercert()
 
         if certificate:
@@ -53,7 +60,6 @@ def home():
 def scan():
     website = request.form["url"].strip()
 
-    # Add HTTPS automatically if the user doesn't provide a protocol
     if not website.startswith(("http://", "https://")):
         website = "https://" + website
 
@@ -111,9 +117,7 @@ def scan():
     except requests.exceptions.RequestException as e:
         return f"""
         <h2>🛡️ Sentinel Security Analyzer</h2>
-
         <p>❌ Could not connect to this website.</p>
-
         <p>Error: {e}</p>
         """
 
